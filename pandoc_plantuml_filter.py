@@ -69,15 +69,6 @@ def plantuml(key, value, format_, meta):
                 subprocess.check_call(PLANTUML_BIN.split() + ["-t" + filetype, src])
                 sys.stderr.write("Created image " + dest + "\n")
 
-            # Update symlink each run
-            for ind, keyval in enumerate(keyvals):
-                if keyval[0] == "plantuml-filename":
-                    link = keyval[1]
-                    keyvals.pop(ind)
-                    rel_mkdir_symlink(dest, link)
-                    dest = link
-                    break
-
             return Para([Image([ident, [], keyvals], caption, [dest, typef])])
 
 
