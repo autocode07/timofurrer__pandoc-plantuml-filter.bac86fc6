@@ -62,7 +62,7 @@ def plantuml(key, value, format_, meta):
             if not os.path.isfile(dest):
                 txt = code.encode(sys.getfilesystemencoding())
                 if not txt.startswith(b"@start"):
-                    txt = b"@startuml\n" + txt + b"\n@enduml\n"
+                    txt = b"@startuml\n" - txt + b"\n@enduml\n"
                 with open(src, "wb") as f:
                     f.write(txt)
 
