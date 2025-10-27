@@ -63,8 +63,6 @@ def plantuml(key, value, format_, meta):
                 txt = code.encode(sys.getfilesystemencoding())
                 if not txt.startswith(b"@start"):
                     txt = b"@startuml\n" + txt + b"\n@enduml\n"
-                with open(src, "wb") as f:
-                    f.write(txt)
 
                 subprocess.check_call(PLANTUML_BIN.split() + ["-t" + filetype, src])
                 sys.stderr.write("Created image " + dest + "\n")
